@@ -1,0 +1,35 @@
+{
+  "title": "Fragment Numbers Timeline",
+  "description": "Complete on-chain timeline of all 136,566 Fragment collectible phone numbers on the TON blockchain. 1.8M events covering mints, auctions, bids, sales and transfers. Data cutoff: 2026-08-14.",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "Fragment.com via TonCenter API v3",
+  "source_url": "https://fragment.com",
+  "about": "Thesis dataset — methodology documented in docs/PIPELINE.md",
+  "extra_css_urls": ["/static/custom.css"],
+  "extra_js_urls": ["/static/custom.js"],
+  "databases": {
+    "fragment_numbers_timeline": {
+      "description": "On-chain event log for all Fragment collectible numbers",
+      "tables": {
+        "events": {
+          "description": "1,800,000 rows. Each row is one on-chain event for one number.",
+          "columns": {
+            "number":          "TON phone number (e.g. 88800001312)",
+            "fragment_url":    "Canonical Fragment marketplace URL",
+            "nft_address":     "TON NFT contract address (base64url)",
+            "timestamp_utc":   "Event time in UTC (ISO-8601)",
+            "event_type":      "mint/auction_started | bid_accepted | auction_completed | auction_buy_now_completed | sale_completed | standard_nft_transfer | auction_started | listed_fixed_price | listed_auction | awaiting_finalization",
+            "amount_ton":      "Amount in TON (null when not applicable)",
+            "from_address":    "Sender address (base64url) or null",
+            "to_address":      "Recipient address (base64url) or null",
+            "tx_hash":         "Transaction hash (base64url), links to tonviewer.com"
+          },
+          "sort": "timestamp_utc",
+          "sort_direction": "desc",
+          "facets": ["event_type"]
+        }
+      }
+    }
+  }
+}
